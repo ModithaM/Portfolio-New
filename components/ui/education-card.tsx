@@ -44,7 +44,7 @@ export const EducationCard = ({
       className="block cursor-pointer"
       onClick={handleClick}
     >
-      <Card className="flex w-full">
+      <Card className="flex w-full items-center gap-x-4 text-left">
         <div className="flex-none">
           <Avatar className="bg-muted-background m-auto size-12 border dark:bg-foreground">
             <AvatarImage
@@ -55,10 +55,12 @@ export const EducationCard = ({
             <AvatarFallback>{altText[0]}</AvatarFallback>
           </Avatar>
         </div>
-        <div className="group ml-4 flex-grow flex-col items-center">
+        <div className="group min-w-0 flex-1">
           <CardHeader>
-            <div className="flex items-center justify-between gap-x-2 text-base">
-              <h3 className="inline-flex items-center justify-center text-xs font-semibold leading-none sm:text-sm">
+            {/* Mobile: title / subtitle / period stacked.
+                sm+: title and period share the first row, subtitle below. */}
+            <div className="grid grid-cols-1 gap-y-0.5 sm:grid-cols-[1fr_auto] sm:gap-x-3">
+              <h3 className="flex min-w-0 items-center gap-x-1 break-words text-sm font-semibold leading-snug">
                 {title}
                 {badges && (
                   <span className="inline-flex gap-x-1">
@@ -75,18 +77,20 @@ export const EducationCard = ({
                 )}
                 <ChevronRightIcon
                   className={cn(
-                    'size-4 translate-x-0 transform opacity-0 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:opacity-100',
+                    'hidden size-4 shrink-0 translate-x-0 transform opacity-0 transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:opacity-100 sm:block',
                     isExpanded ? 'rotate-90' : 'rotate-0',
                   )}
                 />
               </h3>
-              <div className="text-muted-foreground text-right text-xs tabular-nums sm:text-sm">
+              <div className="text-muted-foreground order-last whitespace-nowrap text-xs tabular-nums sm:order-none sm:col-start-2 sm:row-start-1 sm:text-right sm:text-sm">
                 {period}
               </div>
+              {subtitle && (
+                <div className="font-sans text-xs sm:col-start-1">
+                  {subtitle}
+                </div>
+              )}
             </div>
-            {subtitle && (
-              <div className="text-left font-sans text-xs">{subtitle}</div>
-            )}
           </CardHeader>
           {description && <div>{description}</div>}
         </div>
