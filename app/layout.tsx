@@ -8,6 +8,7 @@ import { Person, WithContext, Organization, WebSite } from 'schema-dts'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.moditha.me'),
   title: 'Moditha Marasingha',
   description:
     'Explore the portfolio of Moditha Marasingha, a passionate Software Engineering undergraduate specializing in backend development, web solutions, and IoT projects. Showcasing expertise in Java, Spring Boot, React, MongoDB, and more.',

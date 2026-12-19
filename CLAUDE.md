@@ -62,7 +62,8 @@ components/
   dock.tsx                                    ← bottom nav links
   ui/                                         ← shadcn-style primitives + cards
 config/apiConfig.ts   shared axios instance (10s timeout, error logging)
-services/             blogposts.ts (Medium via rss2json), submitForm.ts (Web3Forms)
+services/             blogposts.ts (Medium via rss2json, server-only, ISR)
+                      submitForm.ts (Web3Forms, client, axios)
 types/index.ts        Post, BlogApi*, ContactFormResponse
 context/theme-context.tsx   theme provider + useTheme()
 lib/utils.tsx         cn()
@@ -89,10 +90,22 @@ array in the matching file:
 Put logos and screenshots in `public/` and reference them by root path
 (`logoUrl: '/pearson.png'`). Order the arrays newest first.
 
-The blog page is fetched **client-side** in a `useEffect` from rss2json (the
-Medium feed for `@moditham`). The thumbnail and a 30-word excerpt are pulled
-out of the post HTML with `DOMParser`. Remote images must be allow-listed in
-`next.config.ts` → `images.remotePatterns`. Images are `unoptimized: true`.
+The blog (`/blog`) is **static with ISR**. `app/blog/page.tsx` is an async
+server component with `export const revalidate = 604800` (one week). It calls
+`getAllPosts()` in `services/blogposts.ts`, which fetches the Medium feed for
+`@moditham` through rss2json with `fetch` + `next.revalidate` (not axios,
+which bypasses the Next.js data cache). It also turns each item into a slim
+`Post`: the cover image comes from the first `<figure><img>`, the excerpt is
+30 words of text with figures stripped, and the date is formatted. The
+`revalidate` values in those two files must match; route config has to be a
+literal. On fetch failure `getAllPosts()` **throws on purpose**. Next.js then
+keeps serving the last good page, but a failure at build time fails the
+build, so just redeploy. A new Medium post appears within a week, or
+immediately on redeploy. `components/blog.tsx` is a server component that
+receives `posts` as a prop.
+
+Remote images must be allow-listed in `next.config.ts` →
+`images.remotePatterns`. Images are `unoptimized: true`.
 
 The contact form posts to Web3Forms. The `access_key` in
 `services/submitForm.ts` is a public client key by design, not a leaked
