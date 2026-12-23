@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/me.jpeg',
+        url: '/moditha.png',
         width: 1200,
         height: 630,
         alt: 'Portfolio Banner',
@@ -41,7 +41,7 @@ const personSchema: WithContext<Person> = {
     'IoT Enthusiast',
     'Software Engineer',
   ],
-  image: 'https://www.moditha.me/me.jpeg',
+  image: 'https://www.moditha.me/moditha.png',
   url: 'https://www.moditha.me',
   sameAs: [
     'https://www.linkedin.com/in/moditha-marasingha',
@@ -81,7 +81,7 @@ const organizationSchema: WithContext<Organization> = {
   '@type': 'Organization',
   name: 'Moditha Marasingha',
   url: 'https://www.moditha.me',
-  logo: 'https://www.moditha.me/me.jpeg',
+  logo: 'https://www.moditha.me/moditha.png',
   sameAs: [
     'https://www.linkedin.com/in/moditha-marasingha',
     'https://github.com/ModithaM',
