@@ -4,7 +4,7 @@ import Image from 'next/image'
 import React, { useMemo } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import myimg from '../public/me.jpeg'
+import myimg from '../public/moditha.png'
 import { BsArrowRight } from 'react-icons/bs'
 
 export default function Home() {

@@ -18,7 +18,9 @@ export const metadata: Metadata = {
     url: 'https://www.moditha.me/blog',
     type: 'website',
     // Page-level openGraph replaces the layout's, so repeat the image.
-    images: [{ url: '/me.jpeg', width: 1200, height: 630, alt: 'Portfolio' }],
+    images: [
+      { url: '/moditha.png', width: 1200, height: 630, alt: 'Portfolio' },
+    ],
   },
 }
 
